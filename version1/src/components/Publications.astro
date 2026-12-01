@@ -20,10 +20,8 @@ const requestHref = (title: string) =>
 // Hyphenated compounds in titles ("Graph-Snapshot") break at the hyphen only
 // when the whole word cannot fit a line (very narrow screens, large text).
 const titleWords = (title: string) => title.split(' ');
-// Presentation only: "(ρ = 0.945)" never breaks around the equals sign and
-// "Phase 2" never splits.
+// Presentation only: "(r = 0.99)" never breaks around the equals sign.
 const nbspEq = (s: string) => s.replace(/(\S) = (\S)/g, '$1\u00a0=\u00a0$2');
-const nbspPhase = (s: string) => s.replace(/Phase (\d)/g, 'Phase\u00a0$1');
 // Venue names break after their comma ("GroundLM 2026," / "workshop at
 // EMNLP 2026"); a part wraps inside itself only when it cannot fit a line.
 const venueChunks = (v: string) =>
@@ -129,21 +127,6 @@ const venueChunks = (v: string) =>
             </section>
           ))
         }
-
-        <!-- Under review: heading, body, topic areas and the withheld-details
-             label only. Never a venue, venue type, rank, track or title. -->
-        <aside id="under-review" class="review" aria-labelledby="ur-heading">
-          <h3 id="ur-heading" class="pubs__group-title">{p.underReview.heading}</h3>
-          <div class="review__panel">
-            <p class="review__label">{t.sealedTitle}</p>
-            <div class="review__body">
-              <p class="review__text">{nbspPhase(p.underReview.body)}</p>
-              <ul class="review__areas" role="list">
-                {p.underReview.areas.map((a) => <li>{a}</li>)}
-              </ul>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   </div>

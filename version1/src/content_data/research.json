@@ -9,34 +9,25 @@
           "nlpcc2026",
           "luhme2026"
         ],
-        "note": "",
         "body": ""
       },
       {
         "title": "Validity of probes on model internals",
         "refs": [
-          "acml2026",
           "groundlm2026"
         ],
-        "note": "",
         "body": ""
       },
       {
         "title": "Leakage and confounds in forecasting",
         "refs": [
+          "aaai2027",
           "pricai2026"
         ],
-        "note": "under review",
-        "body": ""
-      },
-      {
-        "title": "Alignment and post-training",
-        "refs": [],
-        "note": "under review",
         "body": ""
       }
     ],
-    "outro": "The five accepted papers above are all on the evaluation side. My work on training itself is still small-scale: fewer than 200 preference pairs per adapter, one algorithm, one A100 GPU. Taking that part to full research scale is what I want to do in a PhD."
+    "outro": "The five accepted papers above are all on the evaluation side. My work on training itself is still small-scale. Taking that part to full research scale is what I want to do in a PhD."
   },
   "zh": {
     "heading": "我在做什么",
@@ -48,33 +39,24 @@
           "nlpcc2026",
           "luhme2026"
         ],
-        "note": "",
         "body": ""
       },
       {
         "title": "内部表征探针的效度",
         "refs": [
-          "acml2026",
           "groundlm2026"
         ],
-        "note": "",
         "body": ""
       },
       {
         "title": "预测任务中的信息泄漏与混淆因素",
         "refs": [
+          "aaai2027",
           "pricai2026"
         ],
-        "note": "在投",
-        "body": ""
-      },
-      {
-        "title": "对齐与后训练",
-        "refs": [],
-        "note": "在投",
         "body": ""
       }
     ],
-    "outro": "上面五篇已录用论文都是评测层面的工作。训练方面的工作目前规模还小：每个适配器不到 200 个偏好对、一种算法、一张 A100。读博期间，我希望把这部分扩展到真正的研究规模。"
+    "outro": "上面五篇已录用论文都是评测层面的工作。训练方面的工作目前规模还小。读博期间，我希望把这部分扩展到真正的研究规模。"
   }
 }

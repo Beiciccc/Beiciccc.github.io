@@ -10,7 +10,7 @@ const h = pick(hero, lang);
 const s = pick(site, lang);
 const t = ui[lang];
 
-// Headline figures. Accepted / under review come from site.counts (the
+// Headline figures. Accepted and reviewer roles come from site.counts (the
 // single place the public tally is kept); orals are counted from the paper
 // list itself so the two can never disagree. Each figure links to the
 // evidence for it.
@@ -21,13 +21,13 @@ const oralWs = items.filter((i) => i.format === 'Oral' && i.tier === 'workshop')
 const stats = [
   { n: s.counts.accepted, label: t.stats.accepted, href: '#publications', sub: '' },
   { n: orals, label: t.stats.oral, href: '#publications', sub: t.oralSplit(oralMain, oralWs) },
-  { n: s.counts.underReview, label: t.stats.underReview, href: '#under-review', sub: '' },
   { n: s.counts.reviewerRoles, label: t.stats.reviewer, href: '#about', sub: '' },
 ];
+// The row is a 12-column grid: each figure takes an equal share of it.
+const statSpan = Math.floor(12 / stats.length);
 
-// "Phase 2" never splits across lines; the year range never breaks.
-const intro = h.intro.replace(/Phase (\d)/g, 'Phase\u00a0$1');
-const introParts = intro.split(/(\d{4}–\d{4})/).map((text, k) => ({ text, years: k % 2 === 1 }));
+// The year range never breaks.
+const introParts = h.intro.split(/(\d{4}–\d{4})/).map((text, k) => ({ text, years: k % 2 === 1 }));
 // The research directions, set off by middle dots.
 const directions = h.tagline.split(/\s*·\s*/);
 
@@ -110,7 +110,7 @@ const crestSvg = crestRaw
       </div>
     </div>
 
-    <dl class="hero__stats grid">
+    <dl class="hero__stats grid" style={`--stat-span: ${statSpan}`}>
       {
         stats.map((st, i) => (
           <div class="stat" style={`--i: ${i}`}>

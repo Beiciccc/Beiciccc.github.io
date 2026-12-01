@@ -10,7 +10,8 @@ const r = pick(research, lang);
 const p = pick(publications, lang);
 const t = ui[lang];
 const paper = (id: string) => p.items.find((item) => item.id === id);
-const paren = (s: string) => (lang === 'zh' ? `（${s}）` : ` (${s})`);
+// Three themes sit three across; any other number sits two across.
+const themeSpan = r.themes.length === 3 ? 4 : 6;
 
 // The figure beside the outro is abstract by design: a measurement read
 // against its null control, the idea shared by the accepted papers. Clay
@@ -49,24 +50,22 @@ const nullLines = bundle(28, 104, 0); // first
 const measured = bundle(28, 100, 6); // second
 ---
 
-<!-- Research themes as two ruled columns, each with [n] references back
-     into the paper list (the number is the paper's place in Publications),
-     then the figure and the closing paragraph. -->
+<!-- Research themes as ruled columns (three across when there are three,
+     otherwise two), each with [n] references back into the paper list (the
+     number is the paper's place in Publications), then the figure and the
+     closing paragraph. -->
 <section id="research" class="section" aria-labelledby="research-heading">
   <div class="container">
     <div class="section__inner">
       <SectionHead id="research-heading" heading={r.heading} lede={r.intro} />
 
-      <ol class="themes grid" role="list">
+      <ol class="themes grid" role="list" style={`--theme-span: ${themeSpan}`}>
         {
           r.themes.map((th) => (
             <li class="theme">
-              <h3 class="theme__title">
-                {th.title}
-                {th.note && th.refs.length === 0 && <span class="theme__note">{paren(th.note)}</span>}
-              </h3>
+              <h3 class="theme__title">{th.title}</h3>
               {th.body && <p class="theme__body">{th.body}</p>}
-              {(th.refs.length > 0 || th.note) && (
+              {th.refs.length > 0 && (
                 <p class="theme__refs">
                   <span class="theme__refs-label">{t.relatedPapers}</span>
                   {th.refs.map((id) => {
@@ -77,7 +76,6 @@ const measured = bundle(28, 100, 6); // second
                       </a>
                     );
                   })}
-                  {th.note && <a href="#under-review">{p.underReview.heading}</a>}
                 </p>
               )}
             </li>

@@ -1,10 +1,9 @@
 {
   "_rules": [
-    "Under review: no venue name, no venue type, no CCF tier, no track name.",
-    "Under review: no forthcoming / to appear / expected; only 'under review' and '在投'.",
-    "Under review: directions at CV Research Themes granularity only; no title words, venues or distinctive terms from manuscripts under review (the banned-word list lives in the private build script, not in this public repo).",
-    "On acceptance: move the item into its tier group with title / pdf / links; update hero.intro, underReview.body and areas, site.counts, siteDescription (en/zh), research theme refs and outro, BaseLayout ogAlt, OG images (SVG + PNG), public/cv.pdf, cv_web L39 and L57.",
-    "Venue ranks sit at the end of venueLong. EN: CORE only where ranked (ICORE2026: PRICAI = CORE B, ACML = CORE C). ZH: CCF 7th ed. (2026): NLPCC, PRICAI, ACML = CCF-C. NLPCC (EN), LUHME and GroundLM carry no rank label and no 'unranked' wording."
+    "When a paper is added or removed: update hero.intro, site.counts, siteDescription (en/zh), research theme refs and outro, BaseLayout ogAlt, OG images (SVG + PNG) and public/cv.pdf.",
+    "Item order is display order: conference papers first, then workshop papers. The [n] numbers follow this order.",
+    "Venue ranks sit at the end of venueLong. EN: CORE only where ranked (ICORE2026: AAAI = CORE A*, PRICAI = CORE B). ZH: CCF 7th ed. (2026): AAAI = CCF-A; NLPCC, PRICAI = CCF-C. NLPCC (EN), LUHME and GroundLM carry no rank label and no 'unranked' wording.",
+    "No presentation format is given for a paper until the venue announces it."
   ],
   "en": {
     "heading": "Publications",
@@ -15,6 +14,29 @@
     },
     "pdfNote": "Paper PDFs not yet posted here are available by email.",
     "items": [
+      {
+        "id": "aaai2027",
+        "tier": "main",
+        "venue": "AAAI-27",
+        "venueLong": "Main technical track · conference in February 2027 · CORE A*",
+        "format": "Accepted",
+        "title": "SP500Vol-Bench: A Point-in-Time Benchmark and Identity-Controlled Audit of Disclosure-Based Volatility Forecasting",
+        "authors": [
+          {
+            "name": "Kun Zhang",
+            "self": true
+          },
+          {
+            "name": "Chunwei Xia",
+            "corresponding": true
+          }
+        ],
+        "takeaway": "MSc dissertation. A text model that appears to beat a price-only model at forecasting stock volatility may only be using the filer's identity. We built a benchmark of 144,129 S&P 500 SEC filings (2010–2025) with no look-ahead or survivorship bias. Adding text improved a single price baseline in 38 of 69 tests, but no gain survived both that baseline plus firm identity and a pool of five price models.",
+        "summary": "Earlier studies report that the text of SEC filings carries information about a firm's risk. Two things can make such a result look better than it is. The price baseline may be weak or uncalibrated. And because firms file repeatedly and each firm's volatility level is persistent, a text model can learn to recognise which firm is filing without using what the filing says. We built SP500Vol-Bench to tell these apart. It links 144,129 filings from point-in-time S&P 500 members, including firms that later left the index, to realised volatility over the next 5, 10 and 20 trading days, and no model input uses information from after the filing was published. Text is credited only with the out-of-sample forecast loss it removes beyond a recalibrated price forecast. Run on their own, the challenger models never beat the standard price model HAR-RV (0 of 180 comparisons). Added to that one price model, text helped in 38 of 69 tests. When the reference also included each firm's average volatility, 8 remained. Against a pool of five price models, 9 remained. None passed both. This double check is strict. An artificial signal worth 1.0% that we injected passed it in 13 of the 69 tests, so a smaller real gain could go undetected. What survives in the paper is small. A prompted 32B LLM reading 8-K filings keeps a gain of 0.2–0.5% over the reference with firm identity, and the pool of price models absorbs it. We also ran the same audit on two other public datasets. On MAEC earnings calls, a published gain was no longer detectable once the reference was recalibrated and included each company's average. On Yelp data, a gain of about 0.4% from the text content remained.",
+        "scale": "144,129 SEC filings (10-K, 10-Q, 8-K) · 431,245 filing-by-horizon rows · 2010–2025, tested on 2022–2025 · horizons of 5, 10 and 20 trading days · models from bag-of-words to a prompted 32B LLM",
+        "links": [],
+        "pdf": null
+      },
       {
         "id": "nlpcc2026",
         "tier": "main",
@@ -45,35 +67,6 @@
             "kind": "doi",
             "label": "Artifact (DOI)",
             "href": "https://doi.org/10.17605/OSF.IO/53C87"
-          }
-        ],
-        "pdf": null
-      },
-      {
-        "id": "acml2026",
-        "tier": "main",
-        "venue": "ACML 2026",
-        "venueLong": "Conference track · PMLR · CORE C",
-        "format": "Oral",
-        "title": "ProbeShift: Predicting Probe-Direction Rotation from Stability is Largely a Sampling-Noise Floor",
-        "authors": [
-          {
-            "name": "Kun Zhang",
-            "self": true
-          },
-          {
-            "name": "Chunwei Xia",
-            "corresponding": true
-          }
-        ],
-        "takeaway": "Linear probes read concepts such as truth or sentiment from a model's hidden states, but their direction drifts when inputs are reworded. A stability signal computed from in-distribution data alone seemed to predict this drift almost perfectly (ρ = 0.945), yet it predicted a placebo with no rewording even better (ρ = 0.966): it was mostly tracking sampling noise.",
-        "summary": "Probes are cheap and need no labels once trained, so it is tempting to use them to judge a model on new kinds of data. That only works if a probe's direction holds when inputs are reworded. Several recent signals can be computed from in-distribution data alone and used to predict this, though some were built for other purposes. The problem is that if such a signal and the drift it predicts share the same finite-sample noise, a high correlation can appear even when nothing about the rewording is predicted. We use a simple check, which we call a symmetric null. Its fake target is a placebo with no rewording at all: how far the direction moves between probes trained on two random halves of the same training data. A signal gets credit only if it predicts the real drift significantly better than it predicts this placebo. Of seven candidate signals, only one did, and so far only for back-translated paraphrases with logistic-regression probes. Two confidence-based signals on the same probes also predicted the placebo better than the real drift, and neither passed.",
-        "scale": "12 concepts from 14 datasets · 7 models × 5 seeds · 472 configurations · 7 candidate signals · every headline number recomputes on CPU in seconds",
-        "links": [
-          {
-            "kind": "data",
-            "label": "Dataset (HF)",
-            "href": "https://huggingface.co/datasets/Beicicc/probeshift-activation-cache"
           }
         ],
         "pdf": null
@@ -157,16 +150,7 @@
         ],
         "pdf": null
       }
-    ],
-    "underReview": {
-      "heading": "Under review",
-      "body": "Three more first-author papers are under review, two of them in Phase 2. Titles and venues are not shown while review is anonymous. Topics:",
-      "areas": [
-        "Evaluation validity and leakage control",
-        "Alignment: attributing post-training gains",
-        "Alignment and post-training: theoretical analysis"
-      ]
-    }
+    ]
   },
   "zh": {
     "heading": "论文",
@@ -177,6 +161,29 @@
     },
     "pdfNote": "尚未挂出的论文 PDF 可邮件索取。",
     "items": [
+      {
+        "id": "aaai2027",
+        "tier": "main",
+        "venue": "AAAI-27",
+        "venueLong": "主会 · 会议于 2027 年 2 月举行 · CCF-A",
+        "format": "已录用",
+        "title": "SP500Vol-Bench: A Point-in-Time Benchmark and Identity-Controlled Audit of Disclosure-Based Volatility Forecasting",
+        "authors": [
+          {
+            "name": "张鲲",
+            "self": true
+          },
+          {
+            "name": "Chunwei Xia",
+            "corresponding": true
+          }
+        ],
+        "takeaway": "硕士学位论文。文本模型预测股价波动率看似胜过价格模型，可能只是因为知道「是哪家公司」，而不是读懂了文件。我们构建了一个基准，含 144,129 份标普 500 公司 SEC 文件（2010–2025），无前视与幸存者偏差。单一价格基线加入文本后，69 组预测里有 38 组变好，但没有一组的增益同时经得住「同一基线加上公司身份」和五个价格模型的组合。",
+        "summary": "早先的研究报告过，SEC 文件的文本含有与公司风险相关的信息。有两种情况会让这类结果显得比实际更好。一是价格基线偏弱或没有校准。二是公司会反复提交文件，各家公司的波动率水平又比较稳定，文本模型可能只是学会了认出是哪家公司，并没有用到文件内容。我们构建 SP500Vol-Bench 来区分这两种情况。它按各时点的标普 500 成分股收集了 144,129 份文件，后来被剔除出指数的公司也包括在内，并对应到文件公布后 5、10、20 个交易日的已实现波动率，模型输入不使用文件公布之后的任何信息。文本的贡献只算它在重新校准的价格预测之外、样本外多降低的预测损失。单独使用时，各个对比模型都没有胜过标准价格模型 HAR-RV（180 组比较中 0 组）。把文本加到这一个价格模型上，69 组预测里有 38 组变好。参照模型再加入各公司的平均波动率后，剩 8 组。改用五个价格模型的组合作参照，剩 9 组。两项都通过的一组也没有。这项双重检验很严。我们人为注入一个 1.0% 的信号，69 组里只有 13 组通过，所以更小的真实增益可能检测不出来。论文里留下来的增益很小。提示式 32B 大模型读 8-K 文件，相对含公司身份的参照模型还有 0.2–0.5% 的增益，五个价格模型的组合能把它吸收掉。我们还在另外两个公开数据集上跑了同一套检验。在 MAEC 财报电话会议数据上，一个已发表的增益在参照模型重新校准并加入公司均值后检测不到了。在 Yelp 数据上，文本内容带来的约 0.4% 的增益保留了下来。",
+        "scale": "144,129 份 SEC 文件（10-K、10-Q、8-K）· 431,245 条「文件 × 预测期」样本 · 2010–2025，测试期 2022–2025 · 预测期 5、10、20 个交易日 · 从词袋模型到提示式 32B 大模型",
+        "links": [],
+        "pdf": null
+      },
       {
         "id": "nlpcc2026",
         "tier": "main",
@@ -207,35 +214,6 @@
             "kind": "doi",
             "label": "数据工件 (DOI)",
             "href": "https://doi.org/10.17605/OSF.IO/53C87"
-          }
-        ],
-        "pdf": null
-      },
-      {
-        "id": "acml2026",
-        "tier": "main",
-        "venue": "ACML 2026",
-        "venueLong": "主会 · PMLR · CCF-C",
-        "format": "Oral",
-        "title": "ProbeShift: Predicting Probe-Direction Rotation from Stability is Largely a Sampling-Noise Floor",
-        "authors": [
-          {
-            "name": "张鲲",
-            "self": true
-          },
-          {
-            "name": "Chunwei Xia",
-            "corresponding": true
-          }
-        ],
-        "takeaway": "线性探针从模型隐藏状态里读出「真假」「情感」等概念，但输入换个说法，探针方向就会偏转。一个只用分布内数据算的稳定性信号看似几乎能完美预测这种偏转（ρ = 0.945），对完全不换说法的安慰剂却预测得更好（ρ = 0.966），说明它的预测力主要来自抽样噪声。",
-        "summary": "探针成本低，训练好后不再需要标注，所以很容易被拿来评估模型在新数据上的表现；能不能这样用，取决于输入换个说法时探针方向稳不稳。近来有几种只用分布内数据就能算出的信号，可以拿来预测这一点，不过其中有些原本另有用途。问题在于，如果这类信号和它要预测的偏转受同样的有限样本噪声影响，即使根本没有预测到换说法带来的变化，相关也可能很高。我们用一个简单的检验，称为对称零假设：把同一份训练数据随机分成两半、各训一个探针，两个方向之间的偏转完全不涉及换说法，拿它当安慰剂（假目标）；信号只有预测真实偏转显著好于预测这个安慰剂，才算有效。7 个候选信号里只有 1 个做到了，而且目前只在回译改写、逻辑回归探针这一种设定下得到证实；同一批探针上另有两个基于置信度的信号，预测安慰剂也比预测真实偏转更好，都没有通过。",
-        "scale": "12 个概念（14 个数据集）· 7 个模型 × 5 个种子 · 472 个配置 · 7 个候选信号 · 关键数字均可在 CPU 上秒级复算",
-        "links": [
-          {
-            "kind": "data",
-            "label": "数据集 (HF)",
-            "href": "https://huggingface.co/datasets/Beicicc/probeshift-activation-cache"
           }
         ],
         "pdf": null
@@ -319,15 +297,6 @@
         ],
         "pdf": null
       }
-    ],
-    "underReview": {
-      "heading": "在投",
-      "body": "另有 3 篇第一作者论文在投，其中 2 篇已进入第二阶段评审。匿名评审期间不公开题目与发表渠道。研究方向：",
-      "areas": [
-        "评测效度与泄漏控制",
-        "对齐：后训练增益的归因",
-        "对齐与后训练：理论研究"
-      ]
-    }
+    ]
   }
 }
